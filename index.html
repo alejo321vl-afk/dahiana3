@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Día de la Mujer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Dancing Script', cursive;
+            text-align: center;
+            background: linear-gradient(135deg, #ffe6f2, #fff0f5);
+            background-size: 400% 400%;
+            animation: bgAnimation 20s ease infinite;
+            color: #333;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+        @keyframes bgAnimation {
+            0%{background-position:0% 50%;}
+            50%{background-position:100% 50%;}
+            100%{background-position:0% 50%;}
+        }
+        h1 {
+            color: #ff69b4;
+            font-size: 3em;
+            animation: popIn 1s ease-out;
+        }
+        @keyframes popIn {
+            0%{transform: scale(0); opacity: 0;}
+            100%{transform: scale(1); opacity:1;}
+        }
+        .message {
+            margin: 20px 0;
+            font-size: 1.5em;
+            opacity: 0;
+            animation: fadeIn 2s forwards;
+        }
+        .message:nth-child(2){ animation-delay: 1s; }
+        .message:nth-child(3){ animation-delay: 2s; }
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+        .image-placeholder {
+            border: 2px dashed #ff69b4;
+            width: 300px;
+            height: auto;
+            margin: 20px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ff69b4;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.5s;
+        }
+        .image-placeholder:hover {
+            transform: scale(1.05);
+        }
+        .image-placeholder img {
+        max-width: 100%;  /* nunca será más grande que el contenedor */
+        height: auto;     /* mantiene proporción */
+        display: block;   /* elimina espacios extra */
+
+        }
+        .heart {
+            position: absolute;
+            font-size: 2rem;
+            color: #ff69b4;
+            animation: floatUp 4s ease-in infinite;
+            opacity: 0;
+        }
+        @keyframes floatUp {
+            0%{transform: translateY(0) scale(0); opacity:1;}
+            100%{transform: translateY(-200px) scale(1); opacity:0;}
+        }
+    </style>
+</head>
+<body>
+    <h1>¡Feliz Día de la Mujer care pan !</h1>
+    
+    <div class="message">
+        <p> en este Día de la Mujer, quiero agradecerte por tu fuerza, amor y dedicación. Eres la inspiración de mi vida. ¡Te amo!</p>
+    </div>
+    
+    <div class="message">
+        <p>Que este día esté lleno de alegría y reconocimiento por todo lo que haces. Eres una mujer extraordinaria. ¡Felicidades!</p>
+    </div>
+    
+    <div class="message">
+        <p> gracias por ser mi guía, mi apoyo y mi ejemplo. En tu honor, celebro la fortaleza y la belleza de las mujeres como tú. ¡Feliz Día!</p>
+    </div>
+    
+    <!-- Lugar para imagen 1 -->
+    <div class="image-placeholder">
+        <img src="dh3.img.jpeg" alt="imagen mama">
+    </div>
+    
+    <!-- Lugar para imagen 2 -->
+    <div class="image-placeholder">
+       <img src="dh2.img.jpeg" alt="">
+        <!-- Reemplaza con: <img src="ruta/a/tu/imagen2.jpg" alt="Foto especial"> -->
+    </div>
+    
+    <!-- Lugar para imagen 3 -->
+    <div class="image-placeholder">
+        <img src="dh.img.jpeg" alt="">
+        <!-- Reemplaza con: <img src="ruta/a/tu/imagen3.jpg" alt="Imagen de celebración"> -->
+    </div>
+
+    <script>
+        // crea corazones flotantes de vez en cuando
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.textContent = '❤';
+            heart.style.left = Math.random() * window.innerWidth + 'px';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 4000);
+        }
+        setInterval(createHeart, 800);
+
+        // efecto de confeti simple
+        function createConfetti() {
+            const confetti = document.createElement('div');
+            confetti.style.position = 'absolute';
+            confetti.style.width = '8px';
+            confetti.style.height = '8px';
+            confetti.style.background = ['#ff69b4','#ffb6c1','#ff1493','#db7093'][Math.floor(Math.random()*4)];
+            confetti.style.top = '-10px';
+            confetti.style.left = Math.random() * window.innerWidth + 'px';
+            confetti.style.animation = 'fall 3s linear forwards';
+            document.body.appendChild(confetti);
+            setTimeout(() => confetti.remove(), 3000);
+        }
+        setInterval(createConfetti, 100);
+
+        // keyframes para confeti mediante JS
+        const style = document.createElement('style');
+        style.textContent = `
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }`;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
